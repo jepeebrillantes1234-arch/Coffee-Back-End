@@ -29,6 +29,11 @@ use App\Http\Controllers\Admin\SessionManagementController;
 use App\Http\Middleware\EnforcePasswordResetRequired;
 use Illuminate\Support\Facades\Route;
 
+// Public legal pages used by the customer app and external app listings.
+Route::view('/privacy-policy', 'legal.privacy-policy')->name('legal.privacy-policy');
+Route::view('/terms-of-service', 'legal.terms-of-service')->name('legal.terms-of-service');
+Route::view('/data-deletion', 'legal.data-deletion')->name('legal.data-deletion');
+
 Route::get('/', function () {
     $u = auth()->user();
     if (!$u) return redirect()->route('login');
